@@ -1,7 +1,7 @@
 <picture> <!--change links -->
-  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/christian-werner/testing-sandbox/assets/82904077/e0b0fc4a-8d15-4753-8b87-c19c56984257">
-  <source media="(prefers-color-scheme: light)" srcset="https://github.com/christian-werner/testing-sandbox/assets/82904077/5d652448-0d13-4ac7-85c4-21162f979af3">
-  <img alt="Shows the NetAScore logo, either with light or dark background depending on the Users settings." src="https://github.com/christian-werner/testing-sandbox/assets/82904077/5d652448-0d13-4ac7-85c4-21162f979af3">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/plus-mobilitylab/netascore/resources/img/NetAScore_Logo_Dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/wiki/plus-mobilitylab/netascore/resources/img/NetAScore_Logo_Light.png">
+  <img alt="Shows the NetAScore logo, either with light or dark background depending on the Users settings." src="https://raw.githubusercontent.com/wiki/plus-mobilitylab/netascore/resources/img/NetAScore_Logo_Light.png">
 </picture>
 
 <br/>
