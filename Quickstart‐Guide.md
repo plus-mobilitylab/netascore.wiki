@@ -50,7 +50,7 @@ The easiest way to run a network assessment for your own area of interest is by 
 
 - create a new **subdirectory** named **`data`** (if you already ran the quickstart example, you can just use the `data` directory created)
 - download the **settings template** from `examples/settings_osm_query.yml` [file link](https://github.com/plus-mobilitylab/netascore/blob/5099d4a7ff6a2c348fe39dd9f0dfb8b8ba973c32/examples/settings_osm_query.yml). 
-- add the **mode profiles** for *bikeability* and *walkability* to the `data` direcotry: download both, `profile_bike.yml` and `profile_walk.yml` from the `examples` folder.
+- add the **mode profiles** for *bikeability* and *walkability* to the `data` directory: download both, `profile_bike.yml` and `profile_walk.yml` from the `examples` folder.
 - **edit** your newly created **settings file** `settings_osm_query.yml` - e.g. to download data for the City of London:
   - provide a **`case_id`**  in `global` section (only alphanumeric characters are allowed; this will be added e.g. to the output file name) - e.g. `case_id: london`
 
