@@ -16,8 +16,8 @@ NetAScore
 - supports OpenStreetMap and GIP (for Austria) network data
 - is open source
 
-#### How does it work?
-<!--- TBD --->
+<!--- #### How does it work?
+ TBD --->
 
 #### Goals and Roadmap
 
