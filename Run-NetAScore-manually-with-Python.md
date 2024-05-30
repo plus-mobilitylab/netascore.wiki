@@ -21,7 +21,7 @@ Then, install the **Python dependencies** for this project - e.g. with pip:
 
 Now you can **run NetAScore** by providing the filename of the settings file as commandline parameter to the Python script:
 
-    py generate_index.py your-settings-file.yml
+    python generate_index.py your-settings-file.yml
 
 The processing can take several minutes up to several hours - depending on the size of the geodata and the hardware used. Therefore, we recommend to **start with a small example** first.
 
