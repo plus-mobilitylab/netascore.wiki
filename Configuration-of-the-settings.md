@@ -227,7 +227,7 @@ profiles:
 
 You may edit these profiles or create your own custom profiles and add them to this section of the settings file. The `profile_name` value is included in the column name of the resulting index: e.g. `index_bike_ft`
 <!--change link -->
-For details on weight file definition and computation steps involved, please refer to [README](https://github.com/christian-werner/testing-sandbox/blob/d1d2dc3e0877343e24c0bac971cbabfa2c3cf8c1/README.md) and [attributes](Attributes-and-Indicators) documentation.
+For details on weight file definition and computation steps involved, please refer to [README](https://github.com/plus-mobilitylab/netascore/blob/main/README.md) and [attributes](Attributes-and-Indicators) documentation.
 
 
 
