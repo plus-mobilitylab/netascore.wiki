@@ -29,7 +29,7 @@ The processing can take several minutes up to several hours - depending on the s
 
 If you want to re-run the pipeline, but **skip certain steps**, use the **`--skip`** flag with a list of steps you want to skip:  `import`, `network`, `attributes`, `optional`, `index`, `export` (the steps are explained in detail in this readme file). In the following example, `import`, `network` and `attributes` steps will be skipped and only the `export` step is re-executed:
 
-    py generate_index.py your-settings-file.yml --skip import network attributes
+    python generate_index.py your-settings-file.yml --skip import network attributes
 
 If you want to get more (or less) detailed **log outputs**, set the **`--loglevel`** flag to one of the following levels: 
 `1` = MajorInfo, `2` = Info (default), `3` = Detailed, `4` = Debug
