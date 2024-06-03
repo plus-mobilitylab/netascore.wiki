@@ -11,6 +11,7 @@
   * [Attribute derivation from OSM](Attribute-derivation-from-OSM)
   * [Attribute derivation from GIP](Attribute-derivation-from-GIP)
 * [Configuration of the Settings](Configuration-of-the-settings)
+* [Adapting Mode Profiles](Mode-profiles)
 * [Contribute to the Project!](How-to-contribute)
 * [Requirements and Limitations](Requirements-and-Limitations)
 * [Credits and License](Credits-and-license)
