@@ -1,46 +1,61 @@
-# Attributes / Indicators
+# Attributes and Indicators
 
-Attributes / Indicators describe a certain property of a road segment. In order to calculate the _bikeability / walkability_ of a road segment, different attributes that are derived from `OSM` / `GIP` are categorized into groups. These Groups make up the Indicators that are used for index-calculation. The values of the indicator are weighted and used to calculate the respective index. 
-Attributes / Indicators indicated with `*` are differentiated by direction `[tf/ft]`.
-NetAScore uses Indicators and Attributes for index calculation. The index is calculated as a weighted average for all available indicators for each edge in the network. Below an overview over the available attributes in NetAScore can be found, including the default weight for indexing adn a short description . If you want to know more about the classification of the Attributes / Indicators or how they are derived from the datasets, more information about [Attribute derivation from OSM](Attribute-derivation-from-OSM) and from the [GIP](Attribute-derivation-from-GIP) is also available.
+This page details on the indicators NetAScore currently allows to derive from input data. 
 
-## Attributes
+As data astructure and available attributes may vary between input data sets, indicator generation is implemented specifically per type of input network.
+Currently, NetAScore implements this for OpenStreetMap and GIP (Austrian authoritative data). 
+To learn more about the details how attributes are transformed into indicators, please have a look at [Attribute derivation from OSM](Attribute-derivation-from-OSM) and [GIP](Attribute-derivation-from-GIP).
+
+The indicators are later combined to form a single numeric bikeability or walkability index per road segment.
+In general, NetAScores combines indicator values by applying a weighted average. However, custom exceptions, so-called "value overrides" can be defined. 
+In the default mode profile for bikeability an override is defined for emphasizing the negative impact of steep gradient (slope) with gravel surface.
+
+Indicators marked with an asterisk `*` are differentiated by direction `[tf/ft]`.
+
+
+## Access attributes
 
 ### access_car\_* / access_bicycle\_* / access_pedestrian\_*
 
-Indicates the accessibility of a road segment for cars, bicycles or pedestrians: `true`, `false`
+Indicates the accessibility of a road segment for cars, bicycles or pedestrians. This refers to the legal acces. Values: `true`, `false`
 
-Default-Weight:
+## Additional attributes
 
 ### bridge
 
-Indicates a bridge on a road segment: `true`, `false`
-
-Default-Weight:
+Indicates a road segment which belongs to a bridge: `true`, `false`
 
 ### tunnel
 
-Indicates a tunnel on a road segment: `true`, `false`
+Indicates a road segment which belongs to a tunnel: `true`, `false`
 
-Default-Weight:
-
-## Core Indicators for _bikeability_ 
+## Indicators
 
 ### bicycle_infrastructure_*
 
-Describes the existence of dedicated bicycle infrastructure: `bicycle_way`, `mixed_way`, `bicycle_lane`, `bus_lane`, `no`.
+Describes the presence of dedicated bicycle infrastructure along a road segment: `bicycle_way`, `mixed_way`, `bicycle_road`, `cyclestreet`, `bicycle_lane`, `bus_lane`, `no`.
 
 Default data source: OpenStreetMap network geometry with attributes 
 
-Default-Weight: 0.2
+Default weight: 0.2 (bike) / - (walk)
+
+
+### pedestrian_infrastructure_*
+
+Describes the presence of dedicated pedestrian infrastructure: `pedestrian_area`, `pedestrian_way`, `mixed_way`, `stairs`, `sidewalk`, `no`.
+
+Default data source: OpenStreetMap network geometry with attributes 
+
+Default weight: - (bike) / 0.4 (walk)
+
 
 ### designated_route_*
 
-Describes the existence of designated cycling routes categorized by impact: `local`, `regional`, `national`, `international`, `unknown`, `no`.
+Indicates, whether the segment is part of a designated cycling route. It is categorized by scope (highest has precedence): `local`, `regional`, `national`, `international`, `unknown`, `no`.
 
 Default data source: OpenStreetMap cycle networks 
 
-Default-Weight: 0.1
+Default weight: 0.1 (bike) / - (walk)
 
 
 ### road_category
@@ -49,7 +64,7 @@ Describes the road category of a road segment: `primary`, `secondary`, `resident
 
 Default data source: OpenStreetMap network geometry with attributes 
 
-Default-Weight: 0.3
+Default weight: 0.3 (bike) / 0.3 (walk)
 
 
 ### pavement
@@ -58,122 +73,92 @@ Describes the condition of the road surface: `asphalt`, `gravel`, `cobble`, `sof
 
 Default data source: OpenStreetMap network geometry with attributes 
 
-Default-Weight: 0.1*
+Default weight: 0.1* (bike) / 0.3 (walk)
 
 *Note: weight is increased in case of gravel combined with steep gradient
 
+
 ### max_speed\_* / max_speed_greatest
 
-`max_speed_*` describes the speed limit (car) in the direction of travel or the average speed (car), if speed limit is not available: `0` to `130`. `max_speed_greatest_*` uses the maximum value of speed limits for both directions of travel on this segment.
+`max_speed_*` describes the speed limit (car) in the direction of travel: `0` to `130`.
+`max_speed_greatest_*` uses the maximum value of speed limits for both directions along the segment.
 
 Default data source: OpenStreetMap network geometry with attributes 
 
-Default-Weight (directional): 0.1
+Default weight (directional): 0.1 (bike)
+
 
 ### number_lanes_*
 
-Describes the number of lanes of a road segment.
+Represents the number of lanes along the road segment.
 
 Default data source: OpenStreetMap network geometry with attributes 
 
-Default-Weight: -
+Default weight: - (bike) / 0.1 (walk)
 
 
 ### width
 
-Describes the width of the road or bicycle structure
+Represents the width of the road or path in meters.
 
 Default data source: OpenStreetMap network geometry with attributes 
 
-Default-Weight: -
+Default weight: -
+
 
 ### buildings
 
-Describes the proportion of the area of buildings within a 30 meters buffer: `0` to `100`.
+Represents the proportion of the area covered by buildings within a 30 meters buffer along the road segment: `0` to `100`.
 
-Default data source: -
+Default data source: OpenStreetMap (building footprints)
 
-Default-Weight: -
+Default weight: - (bike) / 0.1 (walk)
 
 
 ### crossings
 
-Describes the amount of crossings within a 10 meters buffer.
+Describes the number of pedestrian crossings per 100m segment length within a 10 meters buffer along the road segment.
 
-Default data source:
+Default data source: OpenStreetMap
 
-Default-Weight: -
+Default weight: - (bike) / 0.2 (walk)
 
 
 ### facilities
 
-Describes the amount of facilities (POIs) within a 30 meters buffer.
+Describes the number of facilities (POIs) per 100m segment length within a 30 meters buffer along the road segment.
 
-Default data source: -
+Default data source: OpenStreetMap
 
-Default-Weight: -
+Default weight: - (bike) / 0.3 (walk)
 
 
 ### greenness
 
 Describes the proportion of the green area within a 30 meters buffer: `0` to `100`.
+Default data source: OpenStreetMap
 
-Default data source: -
-
-Default-Weight: -
+Default weight: - (bike) / 0.3 (walk)
 
 
 ### water
 
-Describes the occurrence of water bodies within a 30 meters buffer: `true`, `false`.
+Describes the presence of water bodies within a 30 meters buffer: `true`, `false`.
 
-Default-Weight: -
+Default data source: OpenStreetMap
 
-### parking_* (not in use)
+Default weight: - (bike) / 0.4 (walk)
 
-Describes designated parking lots: `yes`, `no`. Currently, this indicator is not computed due to data availability. This will be documented accordingly in the `index_<mode>_*_robustness`-column in the output dataset.
+### parking_* (placeholder)
 
-Note: this indicator cannot be reliably computed from available data sets (implementation is planned for future)
+Describes designated streetside car parking: `yes`, `no`. Currently, this indicator is not computed due to data availability. However, if included in the mode profile, lack of indicator data will be documented accordingly in the `index_<mode>_*_robustness`-column.
 
-Default-Weight: 0.1 
+Note: Implementation is planned for the future, given data availability.
 
-## Core Indicators for _walkability_
-
-### pedestrian_infrastructure_*
-
-Describes the existence of dedicated pedestrian infrastructure: `pedestrian_area`, `pedestrian_way`, `mixed_way`, `stairs`, `sidewalk`, `no`.
-
-Default data source:
-
-Default-Weight: 0.4
-
-
-### number_lanes_*
-
-Describes the number of lanes of a road segment.
-
-Default data source: OpenStreetMap network geometry with attributes 
-
-Default-Weight: 0.1
-
-### road_category
-
-Describes the road category of a road segment: `primary`, `secondary`, `residential`, `service`, `calmed`, `no_mit`, `path`.
-
-Default data source:
-
-Default-Weight: 0.3
-
-
-### max_speed\_* / max_speed_greatest
-`max_speed_*` describes the speed limit (car) in the direction of travel or the average speed (car), if speed limit is not available: `0` to `130`. `max_speed_greatest_*` uses the maximum value of speed limits for both directions of travel on this segment.
-
-Default data source:
-
-Default-Weight: 0.3
-
-
+Default weight: 0.1 (bike) / - (walk)
 ## Optional Indicators for _bikeability_ and _walkability_
+
+Computation of these indicators may require provision of additional data sets (unless the network data set carries respective attributes - e.g. elevation data is included in the GIP network for Austria).
 
 ### gradient_*
 
@@ -191,11 +176,11 @@ The influence of gradient classes on the final index can be assigned per mode us
 
 Default data source: OpenStreetMap network geometry and digital elevation model (DEM) 
 
-Default-Weight:
-- bikeabilty: 0.1*
-- walkability: 0.3
+Default weight:
+- 0.1* (bike) / 0.3 (walk)
 
 *Note: weight is increased in case of gravel combined with steep gradient
+
 
 ### noise
 
@@ -203,7 +188,7 @@ Describes the noise level of a road segment in decibel.
 
 Default data source: Traffic noise polygons (open government data e.g. in Austria) 
 
-Default-Weight: -
+Default weight: - (bike) / 0.3 (walk)
 
 
 
