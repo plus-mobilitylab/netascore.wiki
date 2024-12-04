@@ -9,11 +9,10 @@ Please find more information on possible options available in the **settings fil
 Make sure you have installed these **software dependencies**:
 
 - Python 3.x
-- recent PostgreSQL with PostGIS extension
-- psql
-- ogr2ogr
-- osm2pgsql
-- raster2pgsql
+- recent PostgreSQL with PostGIS extension (make sure to enable all GDAL drivers if prompted; this should include psql, raster2pgsql and ogr2ogr)
+- osm2pgsql ([osm2pgsql.org](https://osm2pgsql.org/doc/install.html))
+
+After installation of PostgreSQL, please make sure that its subfolder containing the binaries (e.g. `Program Files/PostgreSQL/<version>/bin`) is added to the PATH environment variable.
 
 Then, install the **Python dependencies** for this project - e.g. with pip:
 
